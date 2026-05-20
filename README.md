@@ -19,9 +19,9 @@ The skill is upstream of [building-context-libraries](https://github.com/WeMakeG
 Claude Code will load this skill when you say things like:
 
 - "Generate audience profiles from this research directory"
-- "Build an audience matrix for the EDEN library"
+- "Build an audience matrix for this context library"
 - "Design audience modules for the new context library"
-- "Develop audience definitions for the SUMO project"
+- "Develop audience definitions from this research"
 - "Create audience research artifacts from these peer org dossiers"
 
 It activates when research documents, strategy materials, or peer organization dossiers are provided via file path or directory.

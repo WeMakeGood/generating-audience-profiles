@@ -94,7 +94,7 @@ Populate `build-state.md` with:
 
 ## Step 5: Note the library handoff context
 
-If the user named an existing context library at startup ("this will feed into the EDEN library we built") or said one is being built in parallel, note it in `process-log.md` under `## Library Handoff Context`. The build skill's Comprehend phase will read the matrix and modules; knowing the target library lets you avoid producing artifact shapes the library skill can't consume cleanly.
+If the user named an existing context library at startup ("this will feed into the library we built for [organization]") or said one is being built in parallel, note it in `process-log.md` under `## Library Handoff Context`. The build skill's Comprehend phase will read the matrix and modules; knowing the target library lets you avoid producing artifact shapes the library skill can't consume cleanly.
 
 If no library is named, the artifact is built to the default handoff shape described in [ARCHITECTURE.md](../ARCHITECTURE.md#downstream-handoff-to-building-context-libraries).
 

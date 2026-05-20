@@ -59,11 +59,11 @@ Audience research sources fall into four classes. Each requires a different cita
 
 **What it is:** Peer organization dossiers, sector synthesis memos, market positioning research, adjacent-industry case studies. Audience patterns inferred from how comparable organizations engage their audiences and what works/fails in adjacent sectors.
 
-**Citation form:** Cite the dossier and the specific pattern extracted. "TNC AFCC dossier: donor segmentation by climate vs. biodiversity framing." Include the inferential step — what the dossier said and what was extracted from it as audience-relevant.
+**Citation form:** Cite the dossier and the specific pattern extracted. "[Peer-org] dossier: donor segmentation by climate vs. biodiversity framing." Include the inferential step — what the dossier said and what was extracted from it as audience-relevant.
 
 **Inferential weight:** Strong for patterns that recur across multiple peer organizations; weaker for patterns from a single comparator.
 
-**Examples in the wild:** EDEN's `Organizational Comparatives/` directory (peer dossiers for African Parks, Trees for the Future, WeForest, etc.). SUMO's `02 - Family Combat Sports/`, `07 - Story-Driven Sports Media/`, etc. (sector synthesis memos across adjacent industries).
+**Typical shapes:** Directories of peer organization dossiers covering the client's sector. Sector synthesis memos that group research across adjacent industries the client wants to learn from. Market positioning research comparing the client to its competitive set.
 
 ### Class C: Internal strategy and program documents
 
@@ -82,7 +82,7 @@ Audience research sources fall into four classes. Each requires a different cita
 **Citation form:** Modeled-data citations require three components:
 1. **The modeled claim, stated.** "Trained-data picture suggests first-time individual donors evaluating climate giving are giving-skeptic more than climate-skeptic — i.e., the question is whether donation moves outcomes, not whether climate is real."
 2. **Linkable references where the model can identify them.** "This appears consistent with [Indiana University Lilly Family School of Philanthropy donor surveys] and [Giving USA reports on donor motivation]." Use real, verifiable references where the model can name them; mark inferences without specific sources as such.
-3. **The test against other classes.** "Confirmed by [client strategy doc on lapsed-donor reactivation]; partially refuted by [peer dossier on Charity:Water's framing approach]; refined by [client interview-02 noting beneficiary-proximate framing performs better in this geography]."
+3. **The test against other classes.** "Confirmed by [client strategy doc on lapsed-donor reactivation]; partially refuted by [peer-org dossier on a different framing approach]; refined by [client interview-02 noting beneficiary-proximate framing performs better in this geography]."
 
 **Inferential weight:** Modeled-data starts as a hypothesis. It enters a sub-profile module only after testing against at least one other source class. Untested modeled-data stays in the process log.
 
