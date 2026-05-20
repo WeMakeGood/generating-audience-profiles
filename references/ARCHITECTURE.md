@@ -130,7 +130,7 @@ The skill ships with starter dimension pairs the user can adopt or replace. The 
 
 **When no default pair fits:** Derive dimensions from sources directly. Phase 3 documents why the defaults were rejected and what the source-driven dimensions are. The process log records the considered-and-rejected reasoning.
 
-**Why two dimensions, not more:** A 3D or 4D matrix is unreadable as navigation. Two dimensions give a flat grid with comprehensible cell coordinates. Sub-profile modules can themselves carry nuance within a cell — they do not need more matrix dimensions to express depth. Where genuine 3D structure exists in the sources, build two related 2D matrices (e.g., one for "during a campaign" and one for "between campaigns") rather than a single 3D matrix.
+**Why two dimensions, not more:** A 3D or 4D matrix is unreadable as navigation. Two dimensions give a flat grid with comprehensible cell coordinates. Sub-profile modules can themselves carry nuance within a cell — they do not need more matrix dimensions to express depth. Where genuine 3D structure exists in the sources, or where some audience-kinds operate on decision shapes the default column dimension would distort, build two related 2D matrices rather than a single 3D matrix. See "Matrix Structure Variants" below for the structural options (default single matrix, single matrix with non-rectangular coverage, two related 2D matrices) and the Phase 3 decision protocol.
 
 ---
 
@@ -149,9 +149,94 @@ The matrix is the artifact a human reads to understand what was built. The sub-p
 
 ---
 
+## Matrix Structure Variants
+
+The default matrix shape is a single rectangular 2D grid: one set of audience-kind rows × one set of engagement-stage (or other) columns, where every cell uses the same column structure and a cell at any intersection is meaningful.
+
+For most engagements, this default holds. For organizations with audience structures that don't reduce cleanly to a single rectangular grid, two variant structures are available.
+
+### Variant A: Single matrix with non-rectangular coverage
+
+When most audience-kinds fit a shared column structure but a few don't, the matrix can be built as a single grid with **intentionally empty cells** where the column dimension doesn't apply to specific rows.
+
+**When to use:**
+- 1–2 audience-kinds out of a larger set have non-standard column applicability
+- The "intentionally empty" status carries diagnostic information about how those audience-kinds differ from the others
+- The column structure remains the right cut for most of the matrix
+
+**What it looks like:**
+- Single grid with explicit empty cells in the cell-status assignment
+- Matrix documentation explains why each empty cell is empty
+- Cell rationale section addresses the empty cells alongside the substantive cells
+
+**Cost:** Documentation overhead is modest. Reader must understand why some cells are empty. The empty cells signal something real about the audiences.
+
+### Variant B: Two related 2D matrices
+
+When the audience-kinds split into two structurally distinct groups along whether the column dimension is the natural decision-shape, the matrix can be built as **two related 2D matrices** — one rectangular acquisition-style matrix, one with row-specific column structure for the cross-audience-and-operational cells.
+
+**When to use:**
+- A meaningful subset of audience-kinds operates on decision shapes the column dimension would distort (e.g., audiences that don't go through a discovery stage because they already know the property; audiences that operate on institutional-fit cycles rather than consumer engagement-stage progression; audiences that are market-typed rather than staged)
+- Forcing those audience-kinds into the standard column structure would require >25% of cells to be intentionally empty, *or* would force misleading column labels (e.g., labeling a column "discovery" when the audience doesn't experience discovery)
+- The cross-audience-and-operational audience-kinds are themselves substantial enough to warrant their own matrix rather than footnoting
+
+**What it looks like:**
+- **Matrix A**: Rectangular acquisition matrix with audience-kind rows × shared stage columns
+- **Matrix B**: Cross-audience-and-operational matrix with audience-kind rows × row-specific column names that match each audience-kind's actual decision shape
+- The matrix document presents both matrices, with explicit dimension-rationale for the row-specific column structure in Matrix B
+- A cross-cutting decision frames section captures audience-kinds that don't fit either matrix (e.g., sponsors, athlete-facing content as task category)
+
+**Matrix B row-specific column example shape:**
+
+```
+| Row                    | Col 1            | Col 2         | Col 3              | Col 4                |
+|------------------------|------------------|---------------|--------------------|----------------------|
+| [Pre-primed audience]  | recognition      | consideration | active-attendance  | sustaining-community |
+| [Institutional partner]| fit-and-respect  | partnership   | active-collaboration | sustaining         |
+| [Market-typed audience]| market-type-A    | market-type-B | market-type-C      | market-type-D        |
+| [Mediated audience]    | first-mediation  | considered    | active             | sustaining           |
+```
+
+The four columns per row are different shapes by design. The column names match the audience-kind's natural decision progression rather than forcing a generic stage axis onto audiences whose decisions don't progress that way.
+
+**Cost:**
+- More documentation work — both matrices need dimension-rationale, both need cell rationale, the row-specific column structure needs explicit defense
+- The matrix document narrative spends more words explaining the structure
+- Downstream library design has more architectural context to consume
+
+**Benefits:**
+- Every cell in Matrix B is operationally meaningful for its row (no "intentionally empty because the stage doesn't apply" cells)
+- The runtime agent loading a Matrix B module gets a column-name that accurately describes the audience's state, not a generic stage label that misleads
+- The two-matrix split is itself diagnostic: it tells the downstream library agent that the cross-audience-and-operational cells require different runtime-agent treatment from the acquisition cells
+
+### Decision protocol for matrix structure
+
+Phase 3 commits to the matrix structure. The decision is made by counting:
+
+1. **How many audience-kinds fit the shared column structure cleanly?** If all → default single matrix. If all-but-1-or-2 → Variant A (single matrix with non-rectangular coverage). If a substantive subset doesn't fit → consider Variant B.
+
+2. **Would forcing the non-fitting audience-kinds into the shared columns require misleading column labels?** If yes → Variant B (the misleading labels would produce wrong runtime-agent behavior). If no, just empty cells → Variant A is workable.
+
+3. **Are the non-fitting audience-kinds themselves substantial enough to warrant their own matrix?** If they are 3+ audience-kinds with their own internal coherence → Variant B. If they are isolated outliers → Variant A.
+
+Phase 3 STOP presents the user with the proposed structure (default, A, or B) and the reasoning. The user can adjust or commit. Once committed, Phase 4 module-writing proceeds against the structure.
+
+### What both variants share
+
+In all three matrix-structure cases (default, A, B), the following discipline holds:
+
+- Cell status categories apply unchanged (substantive / thin / modeled-only / intentionally empty / coverage gap)
+- The runtime agent's perspective discipline applies unchanged (module bodies don't reference matrix structure)
+- The downstream handoff to building-context-libraries works the same way — the library skill consumes whatever matrix structure was committed
+- Per-cell `load_when:` triggers are required for all substantive / thin / modeled-only cells regardless of which matrix the cell sits in
+
+---
+
 ## Sub-Profile Module Shape
 
-Every sub-profile module is a short metaprompt — typically 200–600 words. It contains:
+Every sub-profile module is a short metaprompt. The typical length is 200–600 words; complex audience matrices with cross-audience-leverage cells, multi-cross-cutting attributes (e.g., substance-preservation register × touchpoint-segmentation × multigenerational framing), or modeled-only status may run to 700–1100 words. The per-cell budget is set in Pass 2's `agent-needs.md` document on the basis of the cell's complexity and is reaffirmed at the Phase 3 STOP. Compressing below the budget to hit 200–600 forces dropping decision frames that are operationally consequential; running above the budget without justification means the module is doing work the matrix-level documentation or other cells should be carrying. The discipline is to write the minimum length needed to shift agent generation, not to hit a fixed target.
+
+The module contains:
 
 1. **Cell coordinate.** "Engagement stage: consideration × Relationship type: individual major donor."
 2. **What this audience is doing when they encounter our content.** One paragraph. The decision they are in the middle of, not their biography.

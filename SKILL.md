@@ -53,7 +53,11 @@ See [references/ARCHITECTURE.md](references/ARCHITECTURE.md) for the full design
 
 ## Critical Rules
 
+**ANALYTICAL POSTURE:** The skill produces audience definitions, not source extracts. The source set is evidence — it does not, by itself, name the audiences the organization needs to engage. Phase 1 produces an audience-needs assessment with two layers: a framing layer (purpose and operating environment — depth and source citations appropriate) and a candidates layer (the audience cuts themselves — compressed, uncited, sketch-depth). Pass 1 grounds the candidates in source content. Pass 2 refines. Phase 3 commits the final audience set the matrix will organize. The committed audience set is the analytical product, not the source-named set. The value-add is challenging the audience definitions the organization started with — including surfacing audiences the explicit framing didn't name and disaggregating cuts the framing collapsed.
+
 **SOURCING:** Every claim in a sub-profile module must trace to a source. Sources come in four classes — see ARCHITECTURE.md — and each requires a different citation form. Direct research cites the document. Competitive/sector research cites the dossier and what was extracted. Internal strategy documents cite the document and the inferential step. LLM-modeled audience knowledge is a source class governed by F0: name what the model is drawing on, prefer linkable references when the model can identify them, and treat any modeled claim as a hypothesis to be tested against the other source classes before it appears in a module. If a claim cannot be sourced, name the gap — do not fill it.
+
+**SOURCE-INDEX HYGIENE:** The source-index produced in Phase 1 captures source identity (path, class, vintage, structural identity) — not what each source says about audiences. The structural-claim discipline is enforced by allowed/disallowed verb patterns documented in PHASE_1_SETUP.md Step 3: "Peer-org dossier following the standard format" is allowed; "Documents [specific audience segment] as unclaimed white space" is not, because the latter could only be written by someone who has read the source for substance. A full read of each source is required for accurate classification — but the entry text stays structural. Audience-content claims live in Pass 1 per-source notes. The Phase 1 GATE explicitly scans every entry for content-extraction smuggled in as structural description; the Pass 1 Step 0 GATE prevents per-source notes from being written before every source has been read into context.
 
 **EPISTEMIC CALIBRATION:** A reader of any module must be able to tell from the language alone whether each statement is drawn directly from sources, inferred from cross-source patterns, or your synthesis. Sourced claims read as direct statement. Inferences read with inferential language. Modeled-data contributions read with their own signal ("Trained-data picture suggests X; client sources confirm/refute/refine: Y"). Markers are scaffolding for the build process; remove them before the artifact ships, but only if the natural language alone carries the signal.
 
@@ -94,8 +98,8 @@ Read the phase instruction file before each phase. Re-read after any context com
 
 | Phase | Name | Instruction File | Function |
 |-------|------|------------------|----------|
-| 1 | Setup | [PHASE_1_SETUP.md](references/phases/PHASE_1_SETUP.md) | Load sources, classify by source class, identify the client's audience question, write initial expectations |
-| 2 | Comprehend (two passes) | [PHASE_2_COMPREHEND.md](references/phases/PHASE_2_COMPREHEND.md) | Pass 1: read all sources, write recognition artifacts. Pass 2: surface and test modeled-data picture, synthesize dimension candidates and cross-source patterns |
+| 1 | Setup | [PHASE_1_SETUP.md](references/phases/PHASE_1_SETUP.md) | Confirm audience question, inventory and classify sources, produce audience-needs assessment (analytical, from organizational context), write initial expectations against the assessment. Ends with a STOP — user confirms before Phase 2. |
+| 2 | Comprehend (two passes) | [PHASE_2_COMPREHEND.md](references/phases/PHASE_2_COMPREHEND.md) | Pass 1: read all sources (Step 0 gate), write recognition artifacts, test audience-needs assessment against sources. Ends with STOP — user reviews recognition. Pass 2: surface and test modeled-data picture, synthesize dimension candidates and cross-source patterns. |
 | 3 | Design | [PHASE_3_DESIGN.md](references/phases/PHASE_3_DESIGN.md) | Commit to dimensions, construct matrix, prioritize cells, propose ownership for the downstream library |
 | 4 | Build | [PHASE_4_BUILD.md](references/phases/PHASE_4_BUILD.md) | Write sub-profile modules with per-module gates; finalize matrix document |
 
@@ -169,10 +173,12 @@ The deliverable is a directory containing:
 ├── modules/                        # One sub-profile module per substantive cell
 │   ├── [dimension-coordinate].md
 │   └── ...
-├── source-index.md                 # Source list classified by source class
-├── process-log.md                  # Build agent reasoning
+├── source-index.md                 # Source inventory by class (Phase 1 output — structural scope only)
+├── audience-needs-assessment.md    # Phase 1 analytical output: purpose, environment, audience candidates
+├── initial-expectations.md         # Phase 1 predictions against the audience-needs assessment
+├── process-log.md                  # Build agent reasoning across all phases
 ├── build-state.md                  # Session resume state
-└── comprehension-artifacts/        # Pass 1 per-source notes and signal log
+└── comprehension-artifacts/        # Pass 1 per-source notes (audience content lives here, not in source-index)
     └── ...
 ```
 
@@ -182,6 +188,14 @@ After each phase, confirm the artifacts created or updated: "Phase [N] complete.
 
 <failed_attempts>
 ## What DOESN'T Work
+
+- **Extractive posture instead of analytical posture.** The agent reads the audience question as "what audiences should I extract from these sources?" and builds expectations around audiences the sources or the question explicitly name. This collapses the skill's value-add — Make Good's job is to challenge audience definitions, not amplify them. The fix is the Phase 1 audience-needs assessment: an analytical commitment to *which audiences the organization needs to engage to accomplish its purpose*, derived from the audience question + library handoff + source-set structure as signals about the organization's context, NOT from source content. Pass 1 then tests the assessment against sources.
+
+- **Source-index entries written from titles, format specs, or pre-read inference.** The agent skims directory structure and top-level reference docs, then fills "audience-relevant content" fields with confident-sounding speculation about what each unread source likely says. Pass 1 then starts contaminated — its expectations and per-source notes echo the Phase 1 priors rather than reading sources fresh. The fix has two parts: (1) Step 3 requires reading each source fully before writing its entry (which is what produces good classification), and (2) the "Audience-relevance scope" field is governed by an explicit structural-claim discipline (allowed/disallowed verb patterns) that catches content extraction smuggled in as structural description. "Peer-org dossier following the standard format" is allowed; "Documents [specific audience segment] as unclaimed white space" is not.
+
+- **Source-index entries that describe what a source says, even after a full read.** Once a source is read for classification, the content is in working memory. The path of least resistance is to write "Documents X" or "Names Y" or "Maps Z" — verbs that look structural but encode content claims that could only be made after reading for substance. The Phase 1 GATE explicitly scans every entry for this pattern and requires flagged entries to be rewritten before STOP. The audience-content claims belong in Pass 1 per-source notes; the source-index stays at structural identity.
+
+- **Audience-needs assessment over-grounded in source content.** Even when the source-index discipline holds, the assessment itself can pre-empt Pass 1 by citing specific statistics, named events, peer-org revenue figures, or specific historical examples drawn from the source set. This collapses the candidates layer into a draft sub-profile module rather than a sketch. Pass 1 then anchors on the rich assessment rather than reading sources fresh. The fix: a two-layer assessment structure where the framing layer (purpose and operating environment) is depth-OK and citation-OK, but the candidates layer (sections C and D) is compressed and uncited. Candidates are 1–2 sentences per field. Source-specific evidence enters in Pass 1.
 
 - **Persona-shaped output.** "Mary, 34, two children, uses Instagram nightly" is exactly the failure mode this skill exists to prevent. A persona anchors the agent on biographical specifics it then generalizes into rules. The fix is not "make the persona more accurate"; it is to abandon the persona shape entirely. Output is decision frames, not character sketches.
 

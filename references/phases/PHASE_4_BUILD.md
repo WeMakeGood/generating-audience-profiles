@@ -63,7 +63,7 @@ Use [../../templates/sub-profile-module.md](../../templates/sub-profile-module.m
 
 Save to `modules/[cell-coordinate].md`.
 
-**Length target:** 200–600 words. Modules longer than that are typically restating the matrix or narrating the research. The discipline is to make every sentence shift agent behavior.
+**Length target:** Per-cell budget as set in `agent-needs.md` (typically 200–600 words; cross-audience-leverage, modeled-only, or sub-structured cells may run 700–1100 words). The discipline is to make every sentence shift agent behavior. Modules that run over the cell's per-cell budget without documented reason are typically restating the matrix or narrating the research; modules that come in under the budget by compressing decision frames out are typically dropping operationally consequential content. Self-check verifies the module either fits the budget or has documented reason to exceed it.
 
 ### Step 5: Per-module self-check
 

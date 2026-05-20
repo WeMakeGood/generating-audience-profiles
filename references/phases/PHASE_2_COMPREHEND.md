@@ -19,6 +19,24 @@ The mandatory session break between passes is what makes the structural advantag
 
 # Pass 1: Recognition
 
+## Pass 1, Step 0: Load all sources
+
+**GATE:** Before any per-source note is written, read every source file listed in `source-index.md`. Not skim — read. The recognition that follows depends entirely on having actual source content in context, not on the source-index's structural notes.
+
+1. Read `<OUTPUT_PATH>/source-index.md` — the complete file list with classifications.
+2. Read `<OUTPUT_PATH>/audience-needs-assessment.md` — the analytical frame Pass 1 will test.
+3. Read `<OUTPUT_PATH>/initial-expectations.md` — the predictions Pass 1 will surface confirmations/refutations against.
+4. Read every source file in the index, in order. **Read each one fully.**
+5. After every source is read, write to `process-log.md` under `### Pass 1, Step 0`:
+   - "Sources loaded for Pass 1: [N] of [N total] read in this session."
+   - "Source-set surprises against Phase 1's inventory framing: [list, or 'none' — places where reading revealed the source's audience-relevance differs from what the source-index entry's structural scope suggested]."
+
+**If the source set is too large to read in one context window, read in clusters** — but every source must be read before per-source notes for the cluster are written. Per-source notes are still captured at the moment of reading regardless of cluster boundaries; the cluster boundary is for context-window management, not for the recognition discipline.
+
+**Do not proceed to Step 1 until every source is loaded.** Recognition built on partial reading produces partial observations, and the expectations-vs-findings check at the end of Pass 1 fails silently — what got skipped never registers as missing.
+
+---
+
 ## Step 1: Per-source notes
 
 For each source listed in `source-index.md`, read it fully and produce a per-source note in `comprehension-artifacts/[source-slug].md`. Use [../../templates/per-source-note.md](../../templates/per-source-note.md) as the scaffold.
@@ -87,21 +105,63 @@ Conflicts go to the user for resolution, but not yet. Pass 2 may resolve some co
 
 ---
 
-## GATE: Pass 1 complete
+## GATE: Pass 1 work complete (pre-STOP self-check)
 
-Before ending Session A, write the following statements to `process-log.md`:
+Before presenting to the user, write the following statements to `process-log.md`:
 
-- "Per-source notes complete: [N] sources, [N] artifacts in `comprehension-artifacts/`."
+- "All sources loaded before per-source notes were written: [yes/no — confirm Step 0's read-everything-first gate held]."
+- "Per-source notes complete: [N] of [N total] sources, [N] artifacts in `comprehension-artifacts/`."
 - "Signal log entries: [N] patterns logged."
 - "Expectations reflection complete: [N] confirmed, [N] refuted, [N] refined, [N] untested, [N] things expected but not found."
+- "Audience-needs assessment tested against sources: [N] audience candidates confirmed, [N] refuted, [N] refined, [N] new audiences surfaced from sources that the assessment didn't predict."
 - "Open conflicts logged: [N]."
 
+---
+
+## STOP — Pass 1 Recognition Review
+
+Before the mandatory session break, the user reviews recognition outputs. This is the recognition validation point — catching contamination here is much cheaper than catching it after Pass 2 has built synthesis on top of bad observations.
+
+**Present to the user:**
+
+- **Signal log** — cross-source patterns surfaced during reading, with source pointers and audience-relevance.
+- **Expectations-vs-findings reflection** — what was expected and confirmed, refuted, or refined; what was expected but not found (negative space); what was found that wasn't expected.
+- **Audience-needs assessment refinement** — for each audience candidate from Phase 1: did Pass 1 confirm, refute, or refine it? Were new audiences surfaced from sources that the assessment didn't predict? This is the most diagnostic output of Pass 1 — it tells the user whether the Phase 1 analytical move held up against the sources.
+- **Conflicts** — what conflicts you saw across sources, and what user input each needs.
+- **Sources that turned out to be less or more relevant than the Phase 1 inventory classification predicted.**
+
+**Ask:**
+
+Confirmation questions:
+- For the audience-needs assessment refinement — do the confirmations, refutations, and new audience candidates match what you'd expect from this organization's sources? Are there audiences that should be added or removed before Pass 2 synthesis?
+- For conflicts — are they real, apparent, or artifacts of source vintage / different organizational states?
+- For the negative space (expectations not found in sources) — are these gaps in source coverage, signs the expectation was wrong, or organizational findings (the organization doesn't think about this dimension at all)?
+- Are there source-set characteristics that emerged during reading that should reshape what Pass 2 synthesizes?
+
+Challenge questions (these invite the user into the analytical work; they surface refinements the agent's own scan didn't catch):
+- Which of my refinements surprises you, and which seem too confident?
+- For any audience candidate marked "confirmed" — does any of those confirmations feel like the agent confirming what it already believed rather than testing it against the sources?
+- Which conflicts in the conflicts log should I treat as already-resolved by what you know (the organization has handled this internally) vs. genuinely open?
+- Which sources did I underweight or misread? Were there sources I treated as low-signal that actually carry more weight, or vice versa?
+- Are any new audience candidates I should be considering — audiences the sources surfaced but I haven't named?
+
+The confirmation questions establish what the user agrees with; the challenge questions tell Pass 2 which findings to test hardest in synthesis and which to treat as already-validated.
+
+**Do not proceed past Pass 1 STOP until the user has responded to both kinds of questions.** If the user identifies refinements, log them to `process-log.md` and reflect them in the audience-needs assessment before Pass 2 begins.
+
+---
+
+## After the Pass 1 STOP
+
+Update `process-log.md` with the user's review notes and any refinements to the audience-needs assessment.
+
 Update `build-state.md`:
-- Phase: 2 (Comprehend), Pass 1 complete
+- Phase: 2 (Comprehend), Pass 1 complete and STOP-reviewed
+- Audience-needs assessment status: [N] candidates after Pass 1 refinement
 - Next: Pass 2 (after mandatory session break)
 - Next phase file: this file, continuing from "Pass 2: Synthesis"
 
-**STOP.** End Session A. The session break is mandatory. Do not continue into Pass 2 in the same session.
+**END SESSION A.** The session break is mandatory. Do not continue into Pass 2 in the same session. Pass 2 needs sources mostly out of context and recognition artifacts loaded — continuing in the same session collapses the architectural advantage.
 
 ---
 
@@ -153,8 +213,9 @@ The signal log identified cross-source patterns. The modeled-data picture identi
 **Process:**
 
 1. Re-read the audience question (in `process-log.md`).
-2. Re-read the signal log and the tested modeled-data pictures.
-3. List dimension candidates. A dimension candidate is a cut of the audience space — e.g., "engagement stage," "decision authority," "channel," "motivation orientation." For each:
+2. Re-read the audience-needs assessment as refined after the Pass 1 STOP — the committed audience set is the input to dimension candidates.
+3. Re-read the signal log and the tested modeled-data pictures.
+4. List dimension candidates. A dimension candidate is a cut of the audience space — e.g., "engagement stage," "decision authority," "channel," "motivation orientation." For each:
    - Name the cut
    - List 3–7 values along the cut (e.g., engagement stage: discovery / consideration / active / sustaining / lapsed)
    - Cite which signal log entries and which tested modeled-data claims support the cut
@@ -178,6 +239,16 @@ What will the downstream library agent need to do with these audience profiles? 
 
 For each kind of task, name what the agent will need from an audience profile to do that task well. This shapes Phase 4 — sub-profile modules are written to serve the agent-needs, not to be exhaustive descriptions.
 
+**Set the per-cell module-length budget.** The default Sub-Profile Module Shape is 200–600 words (see ARCHITECTURE.md). For complex matrices with cross-audience-leverage cells, multi-cross-cutting attributes, or modeled-only status, individual cells may need 700–1100 words. Set per-cell budgets in the agent-needs document based on:
+
+- **Simple cells** (residual-curiosity, low-decision-frame-density): 200–400 words.
+- **Standard cells** (clear audience-kind with standard cross-cutting attributes): 400–600 words.
+- **Cross-audience-leverage cells** (audiences whose decisions affect how other audiences engage with the property): 500–700 words; the cross-audience-effect framing needs space.
+- **Modeled-only cells** (no direct/competitive source coverage): 400–600 words; the modeled-only-status framing and the modeled-data citation need explicit treatment.
+- **Sub-structured cells** (cells with internal sub-structure like market-type): 400 words for the main module plus 150–250 words per sub-cell.
+
+Document the per-cell budget explicitly in the agent-needs document. Phase 4 reaffirms the budget at the start of module writing and Phase 4's per-module self-check verifies the module either fits the budget or has documented reason to exceed it.
+
 Save to `comprehension-artifacts/agent-needs.md`.
 
 ---
@@ -189,7 +260,19 @@ Before proceeding to Phase 3, write the following statements to `process-log.md`
 - "Modeled-data pictures produced and tested: [N] audiences, [N] confirmed claims, [N] refuted, [N] refined, [N] untested."
 - "Dimension candidates: [N], with citations to signal log and tested modeled-data."
 - "Agent-needs document complete: [list the kinds of tasks the library will support]."
+- "Per-cell module-length budgets set in agent-needs document: [yes/no — confirm budgets specified for every committed candidate]."
 - "Remaining open conflicts from Pass 1: [N]."
+
+**Modeled-data references verifiability scan.** For each modeled-data picture, scan the Identifiable References list for the failure pattern that surfaces in this skill's testing: vague gestures at organization names without specific verifiable studies (e.g., "Pew Research" without a named report; "Tokyo Foundation reports" without a specific publication; "American Gaming Association data" without a specific dataset). These references look authoritative but are not actually citable.
+
+For each flagged reference:
+- If the model can name a specific verifiable source (named study, dated report, public dataset with URL) → replace the vague gesture with the specific citation.
+- If the model cannot → mark explicitly as "model inference from aggregated training data" or "model inference from aggregated [domain] research patterns 2018–2024" or equivalent honest framing.
+
+Vague gestures at real organizations without specific studies are a category of citation that reads as authoritative while being inference. F0 sourcing discipline requires explicit framing.
+
+Write to `process-log.md`:
+- "Modeled-data references scanned for verifiability: [yes — N pictures checked]. Vague-organization-name failures found and addressed: [list any flagged references, the picture they appeared in, and the resolution — specific citation added or explicit modeled-inference framing applied; or 'none — all references either verifiable or already marked as model inference']."
 
 Update `build-state.md`:
 - Phase: 2 (Comprehend), Pass 2 complete

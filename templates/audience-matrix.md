@@ -30,13 +30,41 @@ This question scoped dimension selection. Every dimension below is selected to h
 
 ---
 
+## Matrix Structure
+
+State the matrix structure committed to at Phase 3 STOP:
+
+- **Default single matrix** — one rectangular 2D grid; all audience-kinds fit the shared column structure.
+- **Variant A — single matrix with non-rectangular coverage** — one grid with intentionally empty cells where the column dimension doesn't apply to specific rows.
+- **Variant B — two related 2D matrices** — Matrix A is the rectangular acquisition matrix; Matrix B uses row-specific column names that match each audience-kind's natural decision shape.
+
+See [ARCHITECTURE.md, Matrix Structure Variants](../references/ARCHITECTURE.md#matrix-structure-variants) for the decision protocol and the rationale that drove this choice.
+
 ## Matrix
+
+(For default or Variant A:)
 
 |              | [D2 value 1] | [D2 value 2] | [D2 value 3] |
 | ------------ | ------------ | ------------ | ------------ |
 | [D1 value 1] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] |
 | [D1 value 2] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] |
 | [D1 value 3] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] |
+
+(For Variant B, present both matrices:)
+
+### Matrix A: [name — e.g., Audience-acquisition]
+
+|              | [shared col 1] | [shared col 2] | [shared col 3] | [shared col 4] |
+| ------------ | -------------- | -------------- | -------------- | -------------- |
+| [Row 1] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] |
+| [Row 2] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] | [coord]<br/>[status] |
+
+### Matrix B: [name — e.g., Cross-audience and operational]
+
+| Row | Col 1 | Col 2 | Col 3 | Col 4 |
+|-----|-------|-------|-------|-------|
+| **[Row 1]** | [coord]<br/>[status]<br/>*[row-specific col 1 name]* | [coord]<br/>[status]<br/>*[row-specific col 2 name]* | [coord]<br/>[status]<br/>*[row-specific col 3 name]* | [coord]<br/>[status]<br/>*[row-specific col 4 name]* |
+| **[Row 2]** | [coord]<br/>[status]<br/>*[row-specific col 1 name]* | [coord]<br/>[status]<br/>*[row-specific col 2 name]* | [coord]<br/>[status]<br/>*[row-specific col 3 name]* | [coord]<br/>[status]<br/>*[row-specific col 4 name]* |
 
 **Legend:**
 - **substantive** — Multiple sources support; full module → `modules/[coord].md`

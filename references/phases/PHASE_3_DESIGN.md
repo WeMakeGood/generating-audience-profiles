@@ -64,11 +64,50 @@ Write the user's confirmation, verbatim, to `process-log.md`.
 
 ---
 
+## Step 2.5: Matrix-structure decision
+
+Before constructing the grid, decide which matrix structure to use. Three options are available, documented in [ARCHITECTURE.md, Matrix Structure Variants](../ARCHITECTURE.md#matrix-structure-variants):
+
+1. **Default**: Single rectangular 2D grid where every audience-kind fits the shared column structure cleanly.
+2. **Variant A — single matrix with non-rectangular coverage**: 1–2 audience-kinds have intentionally empty cells where the column dimension doesn't apply.
+3. **Variant B — two related 2D matrices**: A substantive subset of audience-kinds operates on decision shapes the column dimension would distort. Matrix A is the rectangular acquisition matrix; Matrix B has row-specific column names that match each audience-kind's actual decision shape.
+
+### Apply the decision protocol
+
+Run the three-question protocol from ARCHITECTURE.md:
+
+1. **How many audience-kinds fit the shared column structure cleanly?** Count.
+   - All → default single matrix.
+   - All-but-1-or-2 → Variant A.
+   - A substantive subset doesn't fit → consider Variant B.
+
+2. **Would forcing the non-fitting audience-kinds into the shared columns require misleading column labels?**
+   - Yes (e.g., labeling a column "discovery" for an audience that doesn't experience discovery because they already know the property) → Variant B.
+   - No, just empty cells → Variant A is workable.
+
+3. **Are the non-fitting audience-kinds themselves substantial enough to warrant their own matrix?**
+   - 3+ audience-kinds with their own internal coherence → Variant B.
+   - Isolated outliers → Variant A.
+
+Write the proposed structure and reasoning to `process-log.md` under `## Phase 3 Matrix-Structure Proposal`.
+
+### Present to the user
+
+Present the proposed structure with the reasoning. Ask: "Commit to this matrix structure, adjust, or consider an alternative?"
+
+If Variant B is proposed, present both the Variant B structure *and* what the Variant A version would look like for comparison — Variant B has higher documentation overhead and the user should commit knowingly.
+
+If the user adjusts: update. If the user commits: write the confirmation to `process-log.md` verbatim.
+
+**Do not proceed to Step 3 without user confirmation of the matrix structure.** Changing the structure after cell construction begins is costly — many of Step 3 and Step 4's decisions depend on the structure.
+
+---
+
 ## Step 3: Construct the matrix
 
-Once dimensions are confirmed, build the grid. Use [../../templates/audience-matrix.md](../../templates/audience-matrix.md) as the scaffold.
+Once dimensions and matrix structure are confirmed, build the grid. Use [../../templates/audience-matrix.md](../../templates/audience-matrix.md) as the scaffold.
 
-**The matrix table:**
+**For default single matrix or Variant A:**
 
 ```markdown
 |              | [D2 value 1] | [D2 value 2] | [D2 value 3] | ... |
@@ -77,6 +116,19 @@ Once dimensions are confirmed, build the grid. Use [../../templates/audience-mat
 | [D1 value 2] | [cell coord] | [cell coord] | [cell coord] | ... |
 | ...          | ...          | ...          | ...          | ... |
 ```
+
+**For Variant B (two related 2D matrices):**
+
+Build both matrices. Matrix A uses the shared column structure; Matrix B uses row-specific column names that match each audience-kind's natural decision shape. The Matrix B table form:
+
+```markdown
+| Row | Col 1 | Col 2 | Col 3 | Col 4 |
+|-----|-------|-------|-------|-------|
+| [Audience-kind 1] | [row-specific col 1] | [row-specific col 2] | [row-specific col 3] | [row-specific col 4] |
+| [Audience-kind 2] | [row-specific col 1] | [row-specific col 2] | [row-specific col 3] | [row-specific col 4] |
+```
+
+The column names differ per row by design. The dimension-rationale in Step 5 must defend the row-specific column structure explicitly.
 
 Cell coordinates use a short identifier (e.g., `IND-CON` for "Individual × Consideration"). The coordinate names the cell and becomes the module filename when a module is written for it.
 
