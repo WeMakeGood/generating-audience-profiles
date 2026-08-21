@@ -4,7 +4,9 @@ All notable changes to this skill are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this skill follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] — 2026-08-21
+
+First release. The skill was built and then refined across five iteration rounds against a complete real-world build through Phase 4; the sections below record what each round changed and why, since every one of them is a behavioral difference a user of 1.0.0 inherits.
 
 ### Added (round 5 — based on the complete SCL build through Phase 4)
 - **Matrix Structure Variants section in ARCHITECTURE.md.** Documents three matrix structural options: default single rectangular 2D grid, Variant A (single matrix with non-rectangular coverage when 1–2 audience-kinds have intentionally empty cells), and Variant B (two related 2D matrices with row-specific column names when a substantive subset of audience-kinds operates on decision shapes the default column dimension would distort). Includes a Phase 3 decision protocol (three questions about audience-kind fit, misleading-column-label risk, and substantive-subset coherence) for choosing between the three options. The SCL build committed to Variant B at Phase 3 STOP; the variant was previously available as a brief aside in the Suggested Default Dimensions section but lacked first-class architectural documentation.
@@ -64,4 +66,4 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
-[Unreleased]: https://github.com/WeMakeGood/generating-audience-profiles/compare/HEAD
+[1.0.0]: https://github.com/WeMakeGood/generating-audience-profiles/releases/tag/v1.0.0
